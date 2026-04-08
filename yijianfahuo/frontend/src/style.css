@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --app-bg: #f5f7fb;
+  --app-surface: #ffffff;
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+  --app-primary: #2563eb;
+  --el-color-primary: var(--app-primary);
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 999px;
+  --el-font-size-base: 14px;
+  --el-bg-color: var(--app-surface);
+  --el-bg-color-overlay: var(--app-surface);
+  --el-text-color-primary: var(--app-text);
+  --el-text-color-regular: rgba(15, 23, 42, 0.78);
+  --el-text-color-secondary: rgba(15, 23, 42, 0.56);
+  --el-border-color: rgba(15, 23, 42, 0.12);
+  --el-border-color-light: rgba(15, 23, 42, 0.08);
+  --el-fill-color-light: rgba(15, 23, 42, 0.04);
+}
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--app-text);
+  background: var(--app-bg);
+}
+
+.el-card {
+  border-radius: 18px;
+  border-color: var(--app-border);
+}
+
+.el-card.is-never-shadow {
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+}
+
+.page,
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.panel-section {
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 18px;
+  background: var(--app-surface);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panel-header--dense {
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.panel-subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--app-muted);
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.action-bar .left,
+.action-bar .right {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pagination {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+html[data-embedded="1"],
+body[data-embedded="1"],
+body[data-embedded="1"] #app {
+  background: var(--app-bg);
+}
+
+body[data-embedded="1"] .page,
+body[data-embedded="1"] .page-stack {
+  padding: 12px;
+  gap: 12px;
+}
+
+body[data-embedded="1"] .panel-section {
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--app-surface);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+}
+
+body[data-embedded="1"] .el-card {
+  border-color: var(--app-border);
+  border-radius: 14px;
+  background: var(--app-surface);
+}
+
+body[data-embedded="1"] .el-card.is-never-shadow {
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+}
+
+body[data-embedded="1"] .panel-section .el-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-embedded="1"] .panel-section .el-card__body {
+  padding: 0;
+}

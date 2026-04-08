@@ -1,0 +1,16 @@
+## Build frontend (Vite) then serve with Caddy + reverse-proxy /api -> backend
+
+FROM node:20-alpine AS frontend-builder
+WORKDIR /src
+
+COPY tuoyue-erp/frontend/package.json tuoyue-erp/frontend/package-lock.json ./tuoyue-erp/frontend/
+RUN cd tuoyue-erp/frontend && npm ci
+
+COPY tuoyue-erp/frontend ./tuoyue-erp/frontend
+RUN cd tuoyue-erp/frontend && npm run build
+
+
+FROM caddy:2-alpine
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+COPY --from=frontend-builder /src/tuoyue-erp/frontend/dist /srv
+

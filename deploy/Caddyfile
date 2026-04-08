@@ -1,0 +1,17 @@
+{$DOMAIN} {
+  # 可选：邮箱用于 Let's Encrypt 通知
+  email {$EMAIL}
+
+  encode zstd gzip
+
+  # API 走后端
+  handle_path /api/* {
+    reverse_proxy backend:8010
+  }
+
+  # 前端静态站点（Vite build 输出）
+  root * /srv
+  try_files {path} /index.html
+  file_server
+}
+

@@ -1,0 +1,65 @@
+name: tuoyue-prod
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BACKEND_PATH: tuoyue-erp/backend
+    environment:
+      PORT: "8010"
+      DJANGO_DEBUG: "false"
+      DJANGO_ALLOWED_HOSTS: "www.tuoyue-tech.com,8.218.14.40"
+      # 生产务必覆盖这个；也可用服务器上的 .env 注入
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY}"
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    volumes:
+      # 生产不建议挂载全仓库；这里先保留最小化：仅持久化 sqlite
+      - backend_db:/app/tuoyue-erp/backend/db.sqlite3
+    depends_on:
+      - redis
+    command:
+      - python
+      - -c
+      - |
+        import os, subprocess
+        subprocess.check_call(["python", "manage.py", "migrate"])
+        os.execvp("python", ["python", "manage.py", "runserver"])
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  caddy:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.caddy
+    environment:
+      DOMAIN: "www.tuoyue-tech.com"
+      EMAIL: "${LETSENCRYPT_EMAIL:-admin@tuoyue-tech.com}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_db:
+  redis_data:
+  caddy_data:
+  caddy_config:
+

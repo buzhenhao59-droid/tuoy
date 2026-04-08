@@ -1,0 +1,2 @@
+后端：cd backend → 激活 venv → python manage.py runserver
+前端：cd frontend → npm run dev

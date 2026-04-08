@@ -1,0 +1,48 @@
+name: tuoyue-dev
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BACKEND_PATH: tuoyue-erp/backend
+    environment:
+      PORT: "8010"
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: "*"
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    ports:
+      - "8010:8010"
+    volumes:
+      - ./:/app
+    depends_on:
+      - redis
+    command:
+      - python
+      - -c
+      - |
+        import os, subprocess
+        subprocess.check_call(["python", "manage.py", "migrate"])
+        os.execvp("python", ["python", "manage.py", "runserver"])
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "no"]
+
+  frontend:
+    profiles: ["frontend"]
+    image: node:20-alpine
+    working_dir: /app/tuoyue-erp/frontend
+    environment:
+      VITE_API_BASE_URL: "/api"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+    command: ["sh", "-lc", "npm ci && npm run dev -- --host 0.0.0.0 --port 8000"]
